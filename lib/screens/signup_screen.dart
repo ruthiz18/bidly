@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../state/auth_state.dart';
-import '../widgets/primary_button.dart';
+import '../widgets/auth_widgets.dart';
 
 final _emailRe = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 
@@ -50,143 +50,326 @@ class _SignUpScreenState extends State<SignUpScreen> {
       // Signed in now: pop back to the root so the auth gate shows Home.
       Navigator.of(context).popUntil((r) => r.isFirst);
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(auth.error ?? 'Sign up failed')));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(auth.error ?? 'Sign up failed')));
     }
   }
 
-  Widget _label(String s) => Padding(
-        padding: const EdgeInsets.only(bottom: 8),
-        child: Text(s, style: Theme.of(context).textTheme.titleMedium),
-      );
+  Widget _eye() => IconButton(
+    icon: Icon(
+      _hide ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+      color: AuthColors.muted,
+    ),
+    onPressed: () => setState(() => _hide = !_hide),
+  );
 
   @override
   Widget build(BuildContext context) {
     final busy = context.watch<AuthState>().busy;
-    final text = Theme.of(context).textTheme;
+    const linkStyle = TextStyle(
+      fontSize: 16,
+      height: 1.5,
+      color: AuthColors.ink,
+      fontWeight: FontWeight.w500,
+      decoration: TextDecoration.underline,
+      decorationColor: AuthColors.navy,
+    );
+    const plain = TextStyle(fontSize: 16, height: 1.5, color: AuthColors.ink);
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Sign Up')),
+      backgroundColor: AuthColors.page,
+      appBar: const AuthAppBar(title: 'Sign Up'),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(24, 8, 24, 32),
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
           child: Form(
             key: _formKey,
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Join Bidly', style: text.headlineMedium),
-                const SizedBox(height: 8),
-                Text(
-                  'Bid, win, and sell unique items with thousands of verified community members.',
-                  style: text.bodyMedium,
-                ),
-                const SizedBox(height: 24),
-                _label('Full Name'),
-                TextFormField(
-                  controller: _name,
-                  textCapitalization: TextCapitalization.words,
-                  decoration: const InputDecoration(
-                    hintText: 'Full Name',
-                    prefixIcon: Icon(Icons.person_outline),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 8,
                   ),
-                  validator: (v) {
-                    final s = v?.trim() ?? '';
-                    if (s.isEmpty) return 'Enter your name.';
-                    if (s.length < 2) return 'Name is too short.';
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 18),
-                _label('Email Address'),
-                TextFormField(
-                  controller: _email,
-                  keyboardType: TextInputType.emailAddress,
-                  decoration: const InputDecoration(
-                    hintText: 'email@example.com',
-                    prefixIcon: Icon(Icons.mail_outline),
+                  decoration: BoxDecoration(
+                    color: AuthColors.chip,
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(color: AuthColors.border),
                   ),
-                  validator: (v) {
-                    final s = v?.trim() ?? '';
-                    if (s.isEmpty) return 'Enter your email.';
-                    if (!_emailRe.hasMatch(s)) return 'Enter a valid email.';
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 18),
-                _label('Primary Role'),
-                DropdownButtonFormField<String>(
-                  initialValue: _role,
-                  decoration: const InputDecoration(
-                      prefixIcon: Icon(Icons.badge_outlined)),
-                  items: const [
-                    DropdownMenuItem(
-                        value: 'buyer', child: Text('Buyer / Bidder')),
-                    DropdownMenuItem(value: 'seller', child: Text('Seller')),
-                  ],
-                  onChanged: (v) => setState(() => _role = v ?? 'buyer'),
-                ),
-                const SizedBox(height: 18),
-                _label('Password'),
-                TextFormField(
-                  controller: _password,
-                  obscureText: _hide,
-                  decoration: InputDecoration(
-                    hintText: 'Create a password',
-                    prefixIcon: const Icon(Icons.lock_outline),
-                    suffixIcon: IconButton(
-                      icon: Icon(_hide
-                          ? Icons.visibility_outlined
-                          : Icons.visibility_off_outlined),
-                      onPressed: () => setState(() => _hide = !_hide),
-                    ),
+                  child: const Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.gavel, size: 18, color: AuthColors.navy),
+                      SizedBox(width: 8),
+                      Text(
+                        'CREATE YOUR ACCOUNT',
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: 0.3,
+                          color: AuthColors.navy,
+                        ),
+                      ),
+                    ],
                   ),
-                  validator: (v) {
-                    if (v == null || v.isEmpty) return 'Create a password.';
-                    if (v.length < 6) return 'Use at least 6 characters.';
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 18),
-                _label('Confirm Password'),
-                TextFormField(
-                  controller: _confirm,
-                  obscureText: _hide,
-                  decoration: const InputDecoration(
-                    hintText: 'Re-enter password',
-                    prefixIcon: Icon(Icons.lock_reset),
-                  ),
-                  validator: (v) =>
-                      v != _password.text ? 'Passwords do not match.' : null,
                 ),
                 const SizedBox(height: 14),
-                CheckboxListTile(
-                  contentPadding: EdgeInsets.zero,
-                  controlAffinity: ListTileControlAffinity.leading,
-                  value: _agreed,
-                  onChanged: (v) => setState(() {
-                    _agreed = v ?? false;
-                    _showAgreeError = false;
-                  }),
-                  title: const Text(
-                      'I agree to the Bidly Terms of Service, Privacy Policy, and Marketplace Bidding Rules.'),
-                  subtitle: _showAgreeError
-                      ? Text('You must agree to continue.',
+                const Text(
+                  'Join Bidly',
+                  style: TextStyle(
+                    fontSize: 36,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: -1,
+                    color: AuthColors.ink,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                const Text(
+                  'Bid, win, and sell unique items with other members of the community.',
+                  style: TextStyle(
+                    fontSize: 17,
+                    height: 1.6,
+                    color: AuthColors.body,
+                  ),
+                ),
+                const SizedBox(height: 28),
+                AuthCard(
+                  radius: 40,
+                  padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const AuthLabel('Full Name', required: true),
+                      TextFormField(
+                        controller: _name,
+                        textCapitalization: TextCapitalization.words,
+                        decoration: authInput(
+                          hint: 'Alex Morgan',
+                          icon: Icons.person_outline,
+                        ),
+                        validator: (v) {
+                          final s = v?.trim() ?? '';
+                          if (s.isEmpty) return 'Enter your name.';
+                          if (s.length < 2) return 'Name is too short.';
+                          return null;
+                        },
+                      ),
+                      const SizedBox(height: 18),
+                      const AuthLabel('Email Address', required: true),
+                      TextFormField(
+                        controller: _email,
+                        keyboardType: TextInputType.emailAddress,
+                        decoration: authInput(
+                          hint: 'alex.morgan@email.com',
+                          icon: Icons.mail_outline,
+                        ),
+                        validator: (v) {
+                          final s = v?.trim() ?? '';
+                          if (s.isEmpty) return 'Enter your email.';
+                          if (!_emailRe.hasMatch(s)) {
+                            return 'Enter a valid email.';
+                          }
+                          return null;
+                        },
+                      ),
+                      const Padding(
+                        padding: EdgeInsets.fromLTRB(6, 8, 0, 0),
+                        child: Text(
+                          'Enter your primary email address for auction alerts',
                           style: TextStyle(
-                              color: Theme.of(context).colorScheme.error))
-                      : null,
+                            fontSize: 12.5,
+                            color: AuthColors.body,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      const AuthLabel('Primary Role', required: true),
+                      DropdownButtonFormField<String>(
+                        initialValue: _role,
+                        icon: const Icon(
+                          Icons.unfold_more,
+                          color: AuthColors.muted,
+                        ),
+                        borderRadius: BorderRadius.circular(24),
+                        style: const TextStyle(
+                          fontSize: 16,
+                          color: AuthColors.ink,
+                        ),
+                        decoration: authInput(icon: Icons.badge_outlined),
+                        items: const [
+                          DropdownMenuItem(
+                            value: 'buyer',
+                            child: Text('Buyer / Bidder'),
+                          ),
+                          DropdownMenuItem(
+                            value: 'seller',
+                            child: Text('Seller'),
+                          ),
+                        ],
+                        onChanged: (v) => setState(() => _role = v ?? 'buyer'),
+                      ),
+                      const SizedBox(height: 18),
+                      const AuthLabel('Password', required: true),
+                      TextFormField(
+                        controller: _password,
+                        obscureText: _hide,
+                        decoration: authInput(
+                          hint: 'Create a password',
+                          icon: Icons.lock_outline,
+                          suffix: _eye(),
+                        ),
+                        validator: (v) {
+                          if (v == null || v.isEmpty) {
+                            return 'Create a password.';
+                          }
+                          if (v.length < 6) return 'Use at least 6 characters.';
+                          return null;
+                        },
+                      ),
+                      const SizedBox(height: 18),
+                      const AuthLabel('Confirm Password', required: true),
+                      TextFormField(
+                        controller: _confirm,
+                        obscureText: _hide,
+                        decoration: authInput(
+                          hint: 'Re-enter password',
+                          icon: Icons.lock_reset,
+                          suffix: _eye(),
+                        ),
+                        validator: (v) => v != _password.text
+                            ? 'Passwords do not match.'
+                            : null,
+                      ),
+                      const SizedBox(height: 20),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(
+                            width: 28,
+                            height: 28,
+                            child: Checkbox(
+                              value: _agreed,
+                              activeColor: AuthColors.navy,
+                              side: const BorderSide(
+                                color: AuthColors.muted,
+                                width: 1.5,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                              onChanged: (v) => setState(() {
+                                _agreed = v ?? false;
+                                _showAgreeError = false;
+                              }),
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          const Expanded(
+                            child: Text.rich(
+                              TextSpan(
+                                style: plain,
+                                children: [
+                                  TextSpan(text: 'I agree to the Bidly '),
+                                  TextSpan(
+                                    text: 'Terms of Service',
+                                    style: linkStyle,
+                                  ),
+                                  TextSpan(text: ', '),
+                                  TextSpan(
+                                    text: 'Privacy Policy',
+                                    style: linkStyle,
+                                  ),
+                                  TextSpan(text: ', and the '),
+                                  TextSpan(
+                                    text: 'Marketplace Bidding Rules',
+                                    style: linkStyle,
+                                  ),
+                                  TextSpan(text: '.'),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      if (_showAgreeError)
+                        Padding(
+                          padding: const EdgeInsets.only(left: 40, top: 6),
+                          child: Text(
+                            'You must agree to continue.',
+                            style: TextStyle(
+                              color: Theme.of(context).colorScheme.error,
+                            ),
+                          ),
+                        ),
+                      const SizedBox(height: 24),
+                      AuthButton(
+                        label: 'Create Account',
+                        loading: busy,
+                        onPressed: _submit,
+                      ),
+                      const SizedBox(height: 16),
+                      const Text(
+                        'Already have an account?',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 17, color: AuthColors.body),
+                      ),
+                      const SizedBox(height: 12),
+                      AuthOutlineButton(
+                        label: 'Log In',
+                        icon: Icons.login,
+                        tinted: true,
+                        onPressed: () => Navigator.of(context).pop(),
+                      ),
+                    ],
+                  ),
                 ),
-                const SizedBox(height: 12),
-                PrimaryButton(
-                  label: 'Create Account',
-                  icon: Icons.arrow_forward,
-                  loading: busy,
-                  onPressed: _submit,
-                ),
-                const SizedBox(height: 16),
-                Center(
-                  child: TextButton(
-                    onPressed: () => Navigator.of(context).pop(),
-                    child: const Text('Already have an account? Log In'),
+                const SizedBox(height: 22),
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: AuthColors.chip,
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(color: AuthColors.border),
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 48,
+                        height: 48,
+                        color: const Color(0xFFD3DDF7),
+                        child: const Icon(
+                          Icons.verified_outlined,
+                          color: AuthColors.muted,
+                          size: 28,
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      const Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Curated Live Auctions',
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w600,
+                                color: AuthColors.ink,
+                              ),
+                            ),
+                            SizedBox(height: 2),
+                            Text(
+                              'Rare Collectibles, Vintage Goods & Art',
+                              style: TextStyle(
+                                fontSize: 14.5,
+                                color: AuthColors.body,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],

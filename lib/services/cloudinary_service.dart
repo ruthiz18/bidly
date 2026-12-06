@@ -17,10 +17,10 @@ class CloudinaryService {
   CloudinaryService({Dio? dio}) : _dio = dio ?? Dio();
 
   /// Your Cloudinary "cloud name" (dashboard top-left). Not a secret.
-  static const cloudName = 'YOUR_CLOUD_NAME';
+  static const cloudName = 'rlgfchdc';
 
   /// Name of the unsigned upload preset. Not a secret.
-  static const uploadPreset = 'YOUR_UNSIGNED_PRESET';
+  static const uploadPreset = 'bidly_unassigned';
 
   static const _maxBytes = 10 * 1024 * 1024;
 
@@ -34,7 +34,8 @@ class CloudinaryService {
   Future<String> upload(XFile file, {void Function(double)? onProgress}) async {
     if (!isConfigured) {
       throw const UploadException(
-          'Photo upload is not set up yet (Cloudinary name / preset missing).');
+        'Photo upload is not set up yet (Cloudinary name / preset missing).',
+      );
     }
     final bytes = await file.readAsBytes(); // works on mobile and web
     if (bytes.length > _maxBytes) {
@@ -43,8 +44,10 @@ class CloudinaryService {
 
     final form = FormData.fromMap({
       'upload_preset': uploadPreset,
-      'file': MultipartFile.fromBytes(bytes,
-          filename: file.name.isEmpty ? 'photo.jpg' : file.name),
+      'file': MultipartFile.fromBytes(
+        bytes,
+        filename: file.name.isEmpty ? 'photo.jpg' : file.name,
+      ),
     });
 
     try {
@@ -65,9 +68,12 @@ class CloudinaryService {
           e.type == DioExceptionType.connectionTimeout ||
           e.type == DioExceptionType.sendTimeout) {
         throw const UploadException(
-            'Could not reach the upload service. Check your connection.');
+          'Could not reach the upload service. Check your connection.',
+        );
       }
-      throw const UploadException('The photo could not be uploaded. Try again.');
+      throw const UploadException(
+        'The photo could not be uploaded. Try again.',
+      );
     }
   }
 }

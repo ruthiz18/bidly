@@ -24,14 +24,20 @@ class PrimaryButton extends StatelessWidget {
           ? const SizedBox(
               height: 22,
               width: 22,
-              child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white),
+              child: CircularProgressIndicator(
+                strokeWidth: 2.5,
+                color: Colors.white,
+              ),
             )
           : Row(
               mainAxisAlignment: MainAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(label),
-                if (icon != null) ...[const SizedBox(width: 8), Icon(icon, size: 18)],
+                if (icon != null) ...[
+                  const SizedBox(width: 8),
+                  Icon(icon, size: 18),
+                ],
               ],
             ),
     );

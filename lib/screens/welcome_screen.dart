@@ -1,93 +1,142 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_theme.dart';
-import '../widgets/primary_button.dart';
+import '../widgets/auth_widgets.dart';
 import 'login_screen.dart';
 import 'signup_screen.dart';
 
-/// Screen 1: first thing a signed-out user sees.
+const _navy = Color(0xFF1E3A8A);
+const _ink = Color(0xFF0F1B2F);
+
+/// First thing a signed-out user sees.
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
 
+  void _open(BuildContext context, Widget screen) =>
+      Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen));
+
   @override
   Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Colors.white, AppColors.accentSoft],
+            end: Alignment.center,
+            colors: [AuthColors.pageDeep, AuthColors.page],
           ),
         ),
         child: SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(24, 32, 24, 24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Center(
-                  child: Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: const BoxDecoration(
-                      color: Colors.white,
-                      shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(color: Colors.black12, blurRadius: 24),
+          // Buttons sit at the bottom on tall screens; short ones scroll.
+          child: LayoutBuilder(
+            builder: (context, constraints) => SingleChildScrollView(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                child: IntrinsicHeight(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const Spacer(),
+                        const Center(child: _Logo()),
+                        const SizedBox(height: 28),
+                        const _Wordmark(),
+                        const SizedBox(height: 10),
+                        const Text(
+                          'LIVE AUCTIONS & CURATED BIDDING',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 1.6,
+                            color: Color(0xFF4A62A3),
+                          ),
+                        ),
+                        const SizedBox(height: 28),
+                        const Text(
+                          'Bid, Win & Collect with Confidence',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 26,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: -0.5,
+                            height: 1.25,
+                            color: _ink,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        const Text(
+                          'Discover real-time auctions across Rwanda. '
+                          'Transparent bidding, order tracking, and fast '
+                          'delivery in RWF.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 13.5,
+                            height: 1.6,
+                            color: Color(0xFF64748B),
+                          ),
+                        ),
+                        const SizedBox(height: 32),
+                        const _Highlights(),
+                        const Spacer(),
+                        const SizedBox(height: 32),
+                        FilledButton(
+                          onPressed: () =>
+                              _open(context, const SignUpScreen()),
+                          style: FilledButton.styleFrom(
+                            backgroundColor: _navy,
+                            minimumSize: const Size.fromHeight(50),
+                            elevation: 4,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                          ),
+                          child: const Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text('Get Started'),
+                              SizedBox(width: 8),
+                              Icon(Icons.arrow_forward, size: 18),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        OutlinedButton(
+                          onPressed: () => _open(context, const LoginScreen()),
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: _ink,
+                            minimumSize: const Size.fromHeight(52),
+                            side: const BorderSide(color: AuthColors.border),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                          ),
+                          child: const Text('Log In'),
+                        ),
+                        const SizedBox(height: 20),
+                        const Text.rich(
+                          TextSpan(
+                            text: 'By continuing, you agree to Bidly ',
+                            children: [
+                              TextSpan(
+                                text: 'Terms of Service',
+                                style: TextStyle(
+                                  decoration: TextDecoration.underline,
+                                ),
+                              ),
+                            ],
+                          ),
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            color: Color(0xFF94A3B8),
+                          ),
+                        ),
                       ],
                     ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(24),
-                      child: Image.asset('assets/images/logo.png',
-                          width: 100, height: 100),
-                    ),
                   ),
                 ),
-                const SizedBox(height: 16),
-                Text('Bidly',
-                    textAlign: TextAlign.center, style: text.headlineLarge),
-                const SizedBox(height: 10),
-                Center(
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 8),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(AppRadii.pill),
-                    ),
-                    child: Text(
-                      'BIDLY LIVE AUCTIONS • VERIFIED MARKETPLACE',
-                      textAlign: TextAlign.center,
-                      style: text.labelSmall
-                          ?.copyWith(color: AppColors.secondary),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 14),
-                Text(
-                  'Live bidding, transparent auctions, and peer-to-peer deals you can trust.',
-                  textAlign: TextAlign.center,
-                  style: text.bodyMedium,
-                ),
-                const SizedBox(height: 24),
-                const _FeatureCarousel(),
-                const SizedBox(height: 28),
-                PrimaryButton(
-                  label: 'Get Started',
-                  icon: Icons.arrow_forward,
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const SignUpScreen()),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                OutlinedButton(
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const LoginScreen()),
-                  ),
-                  child: const Text('Log in'),
-                ),
-              ],
+              ),
             ),
           ),
         ),
@@ -96,153 +145,115 @@ class WelcomeScreen extends StatelessWidget {
   }
 }
 
-/// Swipeable onboarding: three short slides with page dots.
-class _FeatureCarousel extends StatefulWidget {
-  const _FeatureCarousel();
-
-  @override
-  State<_FeatureCarousel> createState() => _FeatureCarouselState();
-}
-
-class _FeatureCarouselState extends State<_FeatureCarousel> {
-  static const _slides = [
-    _FeatureCard(
-      icon: Icons.bolt,
-      title: 'Live Bids',
-      badge: 'INSTANT',
-      body:
-          'Instant real-time bidding, transparent counters, and instant outbid alerts.',
-    ),
-    _FeatureCard(
-      icon: Icons.shield,
-      title: 'Buyer & Seller Protection',
-      badge: 'ZERO FEES',
-      body: 'Secure escrow protection and verified payments on every lot.',
-    ),
-    _FeatureCard(
-      icon: Icons.verified_user,
-      title: 'Verified Member Network',
-      badge: '100% VERIFIED',
-      dark: true,
-      body: 'Identity-verified buyers & sellers with trusted community ratings.',
-    ),
-  ];
-
-  final _controller = PageController(viewportFraction: 0.94);
-  int _page = 0;
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
+/// App icon on a white rounded tile with a soft blue glow.
+class _Logo extends StatelessWidget {
+  const _Logo();
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return Container(
+      width: 111,
+      height: 111,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(26),
+        border: Border.all(color: AuthColors.border),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x331E3A8A),
+            blurRadius: 40,
+            offset: Offset(0, 12),
+          ),
+        ],
+      ),
+      child: Image.asset('assets/images/logo.png', width: 96, height: 96),
+    );
+  }
+}
+
+/// "Bidly" followed by a small navy dot.
+class _Wordmark extends StatelessWidget {
+  const _Wordmark();
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        SizedBox(
-          height: 150,
-          child: PageView(
-            controller: _controller,
-            onPageChanged: (i) => setState(() => _page = i),
-            children: [
-              for (final s in _slides)
-                Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 4), child: s),
-            ],
+        const Text(
+          'Bidly',
+          style: TextStyle(
+            fontSize: 28,
+            fontWeight: FontWeight.w800,
+            letterSpacing: -0.5,
+            color: _ink,
           ),
         ),
-        const SizedBox(height: 12),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            for (var i = 0; i < _slides.length; i++)
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                margin: const EdgeInsets.symmetric(horizontal: 3),
-                height: 8,
-                width: i == _page ? 24 : 8,
-                decoration: BoxDecoration(
-                  color: i == _page
-                      ? AppColors.primary
-                      : AppColors.tertiary.withValues(alpha: 0.35),
-                  borderRadius: BorderRadius.circular(AppRadii.pill),
-                ),
-              ),
-          ],
+        const SizedBox(width: 6),
+        Container(
+          width: 6,
+          height: 6,
+          margin: const EdgeInsets.only(top: 6),
+          decoration: const BoxDecoration(
+            color: _navy,
+            shape: BoxShape.circle,
+          ),
         ),
       ],
     );
   }
 }
 
-class _FeatureCard extends StatelessWidget {
-  const _FeatureCard({
-    required this.icon,
-    required this.title,
-    required this.badge,
-    required this.body,
-    this.dark = false,
-  });
-
-  final IconData icon;
-  final String title;
-  final String badge;
-  final String body;
-  final bool dark;
+/// The pill listing the three selling points.
+class _Highlights extends StatelessWidget {
+  const _Highlights();
 
   @override
   Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              width: 48,
-              height: 48,
-              decoration: BoxDecoration(
-                color: dark ? AppColors.primary : AppColors.neutral,
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: Icon(icon,
-                  color: dark ? Colors.white : AppColors.primary),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(child: Text(title, style: text.titleMedium)),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 3),
-                        decoration: BoxDecoration(
-                          color: dark ? AppColors.primary : AppColors.neutral,
-                          borderRadius:
-                              BorderRadius.circular(AppRadii.pill),
-                        ),
-                        child: Text(badge,
-                            style: text.labelSmall?.copyWith(
-                                color: dark
-                                    ? Colors.white
-                                    : AppColors.secondary)),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 4),
-                  Text(body, style: text.bodySmall),
-                ],
-              ),
-            ),
-          ],
-        ),
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: AuthColors.border),
       ),
+      child: const Wrap(
+        alignment: WrapAlignment.center,
+        spacing: 14,
+        runSpacing: 8,
+        children: [
+          _Highlight(Icons.gpp_good, 'Order Tracking'),
+          _Highlight(Icons.bolt, 'Live Real-Time Bids'),
+          _Highlight(Icons.local_shipping, 'Fast Local Dispatch'),
+        ],
+      ),
+    );
+  }
+}
+
+class _Highlight extends StatelessWidget {
+  const _Highlight(this.icon, this.label);
+
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 15, color: _navy),
+        const SizedBox(width: 6),
+        Text(
+          label,
+          style: const TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w500,
+            color: Color(0xFF334155),
+          ),
+        ),
+      ],
     );
   }
 }

@@ -60,7 +60,8 @@ class _EarningsScreenState extends State<EarningsScreen> {
           if (sold.isEmpty) {
             return const EmptyView(
               icon: Icons.savings_outlined,
-              message: 'No earnings yet.\nWhen an item sells, it shows up here.',
+              message:
+                  'No earnings yet.\nWhen an item sells, it shows up here.',
             );
           }
           final total = sold.fold<int>(0, (s, i) => s + i.highestBid);
@@ -85,7 +86,11 @@ class _Content extends StatelessWidget {
     final today = DateTime.now();
     final days = [
       for (var d = 6; d >= 0; d--)
-        DateTime(today.year, today.month, today.day).subtract(Duration(days: d))
+        DateTime(
+          today.year,
+          today.month,
+          today.day,
+        ).subtract(Duration(days: d)),
     ];
     final perDay = List<int>.filled(7, 0);
     for (final i in sold) {
@@ -109,11 +114,15 @@ class _Content extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('TOTAL RAISED',
-                  style: text.labelSmall?.copyWith(color: Colors.white70)),
+              Text(
+                'SOLD VALUE (INCLUDES UNPAID)',
+                style: text.labelSmall?.copyWith(color: Colors.white70),
+              ),
               const SizedBox(height: 6),
-              Text(ItemCard.formatRwf(total),
-                  style: text.headlineLarge?.copyWith(color: Colors.white)),
+              Text(
+                ItemCard.formatRwf(total),
+                style: text.headlineLarge?.copyWith(color: Colors.white),
+              ),
               const SizedBox(height: 4),
               Text(
                 '${sold.length} item(s) sold · average '
@@ -132,7 +141,9 @@ class _Content extends StatelessWidget {
             child: SizedBox(
               height: 220,
               child: maxY == 0
-                  ? const Center(child: Text('Nothing sold in the last 7 days.'))
+                  ? const Center(
+                      child: Text('Nothing sold in the last 7 days.'),
+                    )
                   : BarChart(
                       BarChartData(
                         maxY: maxY * 1.2,
@@ -143,8 +154,9 @@ class _Content extends StatelessWidget {
                             getTooltipItem: (g, _, rod, _) => BarTooltipItem(
                               ItemCard.formatRwf(rod.toY.round()),
                               const TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w600),
+                                color: Colors.white,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ),
                         ),
@@ -172,23 +184,28 @@ class _Content extends StatelessWidget {
                               getTitlesWidget: (v, _) => Padding(
                                 padding: const EdgeInsets.only(top: 6),
                                 child: Text(
-                                    weekdays[days[v.toInt()].weekday - 1],
-                                    style: text.bodySmall),
+                                  weekdays[days[v.toInt()].weekday - 1],
+                                  style: text.bodySmall,
+                                ),
                               ),
                             ),
                           ),
                         ),
                         barGroups: [
                           for (var i = 0; i < 7; i++)
-                            BarChartGroupData(x: i, barRods: [
-                              BarChartRodData(
-                                toY: perDay[i].toDouble(),
-                                width: 18,
-                                color: AppColors.primary,
-                                borderRadius: const BorderRadius.vertical(
-                                    top: Radius.circular(6)),
-                              ),
-                            ]),
+                            BarChartGroupData(
+                              x: i,
+                              barRods: [
+                                BarChartRodData(
+                                  toY: perDay[i].toDouble(),
+                                  width: 18,
+                                  color: AppColors.primary,
+                                  borderRadius: const BorderRadius.vertical(
+                                    top: Radius.circular(6),
+                                  ),
+                                ),
+                              ],
+                            ),
                         ],
                       ),
                     ),
@@ -204,13 +221,23 @@ class _Content extends StatelessWidget {
               for (var i = 0; i < sold.length; i++) ...[
                 if (i > 0) const Divider(height: 1),
                 ListTile(
-                  title: Text(sold[i].title,
-                      maxLines: 1, overflow: TextOverflow.ellipsis),
-                  subtitle: Text('To ${sold[i].highestBidderName ?? 'a bidder'}'),
-                  trailing: Text(ItemCard.formatRwf(sold[i].highestBid),
-                      style: text.titleMedium),
-                  onTap: () => Navigator.of(context).push(MaterialPageRoute(
-                      builder: (_) => SaleDetailScreen(itemId: sold[i].id))),
+                  title: Text(
+                    sold[i].title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  subtitle: Text(
+                    'To ${sold[i].highestBidderName ?? 'a bidder'}',
+                  ),
+                  trailing: Text(
+                    ItemCard.formatRwf(sold[i].highestBid),
+                    style: text.titleMedium,
+                  ),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => SaleDetailScreen(itemId: sold[i].id),
+                    ),
+                  ),
                 ),
               ],
             ],

@@ -2,8 +2,18 @@
 String formatDateTime(DateTime? t) {
   if (t == null) return 'just now';
   const months = [
-    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
   ];
   String two(int n) => n.toString().padLeft(2, '0');
   final l = t.toLocal();

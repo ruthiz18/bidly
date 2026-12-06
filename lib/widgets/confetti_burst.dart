@@ -96,7 +96,10 @@ class _ConfettiPainter extends CustomPainter {
       canvas.rotate(local * p.spin * 4);
       canvas.drawRect(
         Rect.fromCenter(
-            center: Offset.zero, width: p.size, height: p.size * 0.6),
+          center: Offset.zero,
+          width: p.size,
+          height: p.size * 0.6,
+        ),
         Paint()..color = p.color.withValues(alpha: opacity),
       );
       canvas.restore();

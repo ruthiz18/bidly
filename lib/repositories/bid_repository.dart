@@ -9,7 +9,7 @@ enum BidRejection {
   ownItem,
   notFound,
   buyNowUnavailable,
-  failed
+  failed,
 }
 
 /// Thrown when the server-side check refuses a bid. [currentHighest] is the
@@ -27,7 +27,7 @@ class BidRejectedException implements Exception {
 /// Every Firestore call about bids lives here.
 class BidRepository {
   BidRepository({FirebaseFirestore? firestore})
-      : _db = firestore ?? FirebaseFirestore.instance;
+    : _db = firestore ?? FirebaseFirestore.instance;
 
   final FirebaseFirestore _db;
 
@@ -59,18 +59,24 @@ class BidRepository {
         final item = Item.fromDoc(snap);
 
         if (item.sellerId == bidderId) {
-          throw BidRejectedException(BidRejection.ownItem,
-              currentHighest: item.highestBid);
+          throw BidRejectedException(
+            BidRejection.ownItem,
+            currentHighest: item.highestBid,
+          );
         }
         // Friendly early exit only; the rules enforce the real deadline with
         // request.time on the server.
         if (item.isClosed) {
-          throw BidRejectedException(BidRejection.closed,
-              currentHighest: item.highestBid);
+          throw BidRejectedException(
+            BidRejection.closed,
+            currentHighest: item.highestBid,
+          );
         }
         if (amount < item.minimumBid) {
-          throw BidRejectedException(BidRejection.tooLow,
-              currentHighest: item.highestBid);
+          throw BidRejectedException(
+            BidRejection.tooLow,
+            currentHighest: item.highestBid,
+          );
         }
 
         tx.set(
@@ -127,16 +133,22 @@ class BidRepository {
         final price = item.buyNowPrice;
 
         if (item.sellerId == buyerId) {
-          throw BidRejectedException(BidRejection.ownItem,
-              currentHighest: item.highestBid);
+          throw BidRejectedException(
+            BidRejection.ownItem,
+            currentHighest: item.highestBid,
+          );
         }
         if (item.isClosed) {
-          throw BidRejectedException(BidRejection.closed,
-              currentHighest: item.highestBid);
+          throw BidRejectedException(
+            BidRejection.closed,
+            currentHighest: item.highestBid,
+          );
         }
         if (price == null || item.highestBid >= price) {
-          throw BidRejectedException(BidRejection.buyNowUnavailable,
-              currentHighest: item.highestBid);
+          throw BidRejectedException(
+            BidRejection.buyNowUnavailable,
+            currentHighest: item.highestBid,
+          );
         }
 
         // The winning "bid" is recorded too, so the bid list always matches
@@ -171,7 +183,9 @@ class BidRepository {
     }
   }
 
-  Future<int?> _latestHighest(DocumentReference<Map<String, dynamic>> ref) async {
+  Future<int?> _latestHighest(
+    DocumentReference<Map<String, dynamic>> ref,
+  ) async {
     try {
       final s = await ref.get(const GetOptions(source: Source.server));
       return s.exists ? Item.fromDoc(s).highestBid : null;
@@ -191,6 +205,22 @@ class BidRepository {
       .orderBy('createdAt', descending: true)
       .snapshots()
       .map((s) => s.docs.map(Bid.fromDoc).toList());
+
+  /// A readable reason for a failed My Bids query, so the screen does not
+  /// blame the connection when the real problem is the project setup.
+  static String myBidsErrorMessage(Object e) {
+    if (e is FirebaseException) {
+      if (e.code == 'permission-denied') {
+        return 'Bids are blocked by the Firestore rules. Publish the latest '
+            'firestore.rules to your Firebase project, then try again.';
+      }
+      if (e.code == 'failed-precondition') {
+        return 'Bids need a Firestore index. Open the link in the debug log '
+            'to create it, then try again.';
+      }
+    }
+    return 'Could not load your bids. Check your connection and try again.';
+  }
 
   /// Full bid history for an item, newest first (sale detail screen).
   Stream<List<Bid>> watchBidsNewestFirst(String itemId) => _db

@@ -57,8 +57,11 @@ class ItemCard extends StatelessWidget {
                   child: imageUrl == null
                       ? Container(
                           color: AppColors.field,
-                          child: const Icon(Icons.image_outlined,
-                              size: 40, color: AppColors.tertiary),
+                          child: const Icon(
+                            Icons.image_outlined,
+                            size: 40,
+                            color: AppColors.tertiary,
+                          ),
                         )
                       : Image.network(
                           imageUrl!,
@@ -66,28 +69,35 @@ class ItemCard extends StatelessWidget {
                           width: double.infinity,
                           errorBuilder: (_, _, _) => Container(
                             color: AppColors.field,
-                            child: const Icon(Icons.broken_image_outlined,
-                                color: AppColors.tertiary),
+                            child: const Icon(
+                              Icons.broken_image_outlined,
+                              color: AppColors.tertiary,
+                            ),
                           ),
                         ),
                 ),
                 Positioned(
                   top: 10,
                   left: 10,
-                  child: Row(children: [
-                    if (tag != null) ...[tag!, const SizedBox(width: 6)],
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                      decoration: BoxDecoration(
-                        color: Colors.black54,
-                        borderRadius: BorderRadius.circular(AppRadii.pill),
+                  child: Row(
+                    children: [
+                      if (tag != null) ...[tag!, const SizedBox(width: 6)],
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.black54,
+                          borderRadius: BorderRadius.circular(AppRadii.pill),
+                        ),
+                        child: CountdownText(
+                          endTime: endTime,
+                          style: text.labelSmall?.copyWith(color: Colors.white),
+                        ),
                       ),
-                      child: CountdownText(
-                        endTime: endTime,
-                        style: text.labelSmall?.copyWith(color: Colors.white),
-                      ),
-                    ),
-                  ]),
+                    ],
+                  ),
                 ),
               ],
             ),
@@ -96,10 +106,12 @@ class ItemCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: text.titleMedium),
+                  Text(
+                    title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: text.titleMedium,
+                  ),
                   const SizedBox(height: 12),
                   Row(
                     children: [

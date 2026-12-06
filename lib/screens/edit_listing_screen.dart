@@ -41,7 +41,9 @@ class _EditListingScreenState extends State<EditListingScreen> {
         builder: (context, snap) {
           if (snap.hasError) {
             return const ErrorView(
-                message: 'Could not load this listing. Please go back and try again.');
+              message:
+                  'Could not load this listing. Please go back and try again.',
+            );
           }
           if (snap.connectionState == ConnectionState.waiting) {
             return const LoadingView();
@@ -49,12 +51,15 @@ class _EditListingScreenState extends State<EditListingScreen> {
           final item = snap.data;
           if (item == null) {
             return const EmptyView(
-                icon: Icons.search_off, message: 'This listing no longer exists.');
+              icon: Icons.search_off,
+              message: 'This listing no longer exists.',
+            );
           }
           if (item.isClosed) {
             return const EmptyView(
-                icon: Icons.lock_outline,
-                message: 'This auction has ended, so it can no longer be edited.');
+              icon: Icons.lock_outline,
+              message: 'This auction has ended, so it can no longer be edited.',
+            );
           }
           // The form is built once from the first snapshot; later snapshots
           // only update `item` so the lock reacts if a bid lands mid-edit.
@@ -77,14 +82,17 @@ class _EditForm extends StatefulWidget {
 class _EditFormState extends State<_EditForm> {
   final _formKey = GlobalKey<FormState>();
   late final _title = TextEditingController(text: widget.item.title);
-  late final _description =
-      TextEditingController(text: widget.item.description);
+  late final _description = TextEditingController(
+    text: widget.item.description,
+  );
   late String? _photoUrl = widget.item.imageUrl;
   bool _uploading = false;
-  late final _startPrice =
-      TextEditingController(text: widget.item.startingPrice.toString());
+  late final _startPrice = TextEditingController(
+    text: widget.item.startingPrice.toString(),
+  );
   late final _buyNow = TextEditingController(
-      text: widget.item.buyNowPrice?.toString() ?? '');
+    text: widget.item.buyNowPrice?.toString() ?? '',
+  );
 
   late DateTime _end = widget.item.endTime;
   String? _endError;
@@ -114,8 +122,9 @@ class _EditFormState extends State<_EditForm> {
       lastDate: now.add(const Duration(days: 30)),
     );
     if (d != null) {
-      setState(() =>
-          _end = DateTime(d.year, d.month, d.day, _end.hour, _end.minute));
+      setState(
+        () => _end = DateTime(d.year, d.month, d.day, _end.hour, _end.minute),
+      );
     }
   }
 
@@ -125,8 +134,10 @@ class _EditFormState extends State<_EditForm> {
       initialTime: TimeOfDay(hour: _end.hour, minute: _end.minute),
     );
     if (t != null) {
-      setState(() => _end =
-          DateTime(_end.year, _end.month, _end.day, t.hour, t.minute));
+      setState(
+        () =>
+            _end = DateTime(_end.year, _end.month, _end.day, t.hour, t.minute),
+      );
     }
   }
 
@@ -143,7 +154,8 @@ class _EditFormState extends State<_EditForm> {
     final locked = _locked;
 
     String? endError;
-    if (!locked && _end != item.endTime &&
+    if (!locked &&
+        _end != item.endTime &&
         _end.isBefore(DateTime.now().add(const Duration(minutes: 5)))) {
       endError = 'The auction must end at least 5 minutes from now.';
     }
@@ -161,8 +173,9 @@ class _EditFormState extends State<_EditForm> {
     // Price and time only go to the server while nobody has bid.
     if (!locked) {
       final start = int.parse(_startPrice.text.trim());
-      final buy =
-          _buyNow.text.trim().isEmpty ? null : int.parse(_buyNow.text.trim());
+      final buy = _buyNow.text.trim().isEmpty
+          ? null
+          : int.parse(_buyNow.text.trim());
       if (start != item.startingPrice) {
         changes['startingPrice'] = start;
         changes['highestBid'] = start; // no bids yet: highest == starting
@@ -186,16 +199,20 @@ class _EditFormState extends State<_EditForm> {
     } catch (_) {
       if (!mounted) return;
       setState(() => _saving = false);
-      messenger.showSnackBar(const SnackBar(
+      messenger.showSnackBar(
+        const SnackBar(
           content: Text(
-              'Could not save. The auction may have ended or just received a bid.')));
+            'Could not save. The auction may have ended or just received a bid.',
+          ),
+        ),
+      );
     }
   }
 
   Widget _label(String s) => Padding(
-        padding: const EdgeInsets.only(bottom: 8),
-        child: Text(s, style: Theme.of(context).textTheme.titleMedium),
-      );
+    padding: const EdgeInsets.only(bottom: 8),
+    child: Text(s, style: Theme.of(context).textTheme.titleMedium),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -220,15 +237,19 @@ class _EditFormState extends State<_EditForm> {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(Icons.lock_outline,
-                          size: 20, color: AppColors.secondary),
+                      const Icon(
+                        Icons.lock_outline,
+                        size: 20,
+                        color: AppColors.secondary,
+                      ),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
                           'This listing has ${widget.item.bidCount} bid(s). '
                           'Price and end time are locked so bidders are treated fairly.',
-                          style: text.bodyMedium
-                              ?.copyWith(color: AppColors.secondary),
+                          style: text.bodyMedium?.copyWith(
+                            color: AppColors.secondary,
+                          ),
                         ),
                       ),
                     ],
@@ -252,9 +273,8 @@ class _EditFormState extends State<_EditForm> {
                 maxLines: 4,
                 maxLength: 500,
                 textCapitalization: TextCapitalization.sentences,
-                validator: (v) => (v?.trim().isEmpty ?? true)
-                    ? 'Describe your item.'
-                    : null,
+                validator: (v) =>
+                    (v?.trim().isEmpty ?? true) ? 'Describe your item.' : null,
               ),
               const SizedBox(height: 12),
               _label('Photo'),
@@ -307,18 +327,23 @@ class _EditFormState extends State<_EditForm> {
                   Expanded(
                     child: OutlinedButton.icon(
                       onPressed: locked ? null : _pickDate,
-                      icon: Icon(locked ? Icons.lock_outline : Icons.calendar_today,
-                          size: 18),
+                      icon: Icon(
+                        locked ? Icons.lock_outline : Icons.calendar_today,
+                        size: 18,
+                      ),
                       label: Text(
-                          '${_end.year}-${_two(_end.month)}-${_two(_end.day)}'),
+                        '${_end.year}-${_two(_end.month)}-${_two(_end.day)}',
+                      ),
                     ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: OutlinedButton.icon(
                       onPressed: locked ? null : _pickTime,
-                      icon: Icon(locked ? Icons.lock_outline : Icons.access_time,
-                          size: 18),
+                      icon: Icon(
+                        locked ? Icons.lock_outline : Icons.access_time,
+                        size: 18,
+                      ),
                       label: Text('${_two(_end.hour)}:${_two(_end.minute)}'),
                     ),
                   ),
@@ -327,10 +352,13 @@ class _EditFormState extends State<_EditForm> {
               if (_endError != null)
                 Padding(
                   padding: const EdgeInsets.only(top: 8, left: 8),
-                  child: Text(_endError!,
-                      style: TextStyle(
-                          color: Theme.of(context).colorScheme.error,
-                          fontSize: 12)),
+                  child: Text(
+                    _endError!,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                      fontSize: 12,
+                    ),
+                  ),
                 ),
               const SizedBox(height: 28),
               PrimaryButton(

@@ -92,16 +92,18 @@ class MyBidsState extends ChangeNotifier {
   }
 
   void _start() {
-    _bidsSub = _bids.watchMyBids(_uid!).listen(
-      _onBids,
-      onError: (Object e) {
-        // The first run usually lands here: the message holds the link that
-        // creates the collection-group index. Print it for the developer.
-        debugPrint('My Bids query failed (create the index via the link): $e');
-        _error = 'Could not load your bids. Check your connection and try again.';
-        notifyListeners();
-      },
-    );
+    _bidsSub = _bids
+        .watchMyBids(_uid!)
+        .listen(
+          _onBids,
+          onError: (Object e) {
+            // Print the raw error for the developer: for a missing index it
+            // holds the link that creates it.
+            debugPrint('My Bids query failed: $e');
+            _error = BidRepository.myBidsErrorMessage(e);
+            notifyListeners();
+          },
+        );
     // Auctions end by the clock, not by a write, so re-check now and then.
     _clock = Timer.periodic(const Duration(seconds: 10), (_) {
       final closed = _itemById.values.where((i) => i.isClosed).length;
@@ -127,13 +129,15 @@ class MyBidsState extends ChangeNotifier {
     }
     for (final id in ids) {
       if (_itemSubs.containsKey(id)) continue;
-      _itemSubs[id] = _items.watchById(id).listen(
-        (item) => _onItem(id, item),
-        onError: (Object _) {
-          _itemsReady.add(id); // don't spin forever on one bad item
-          notifyListeners();
-        },
-      );
+      _itemSubs[id] = _items
+          .watchById(id)
+          .listen(
+            (item) => _onItem(id, item),
+            onError: (Object _) {
+              _itemsReady.add(id); // don't spin forever on one bad item
+              notifyListeners();
+            },
+          );
     }
     notifyListeners();
   }
@@ -148,13 +152,17 @@ class MyBidsState extends ChangeNotifier {
       final before = _lastStatus[id];
       // Winning -> outbid while the app is open: raise the alert (screen 11).
       // The very first snapshot of an item (before == null) never alerts.
-      if (before == MyBidStatus.winning && now == MyBidStatus.outbid) {
-        _alerts.add(MyBidEntry(
-          item: item,
-          myTopBid: _topBidOn(id),
-          myBidCount: _bidCountOn(id),
-          status: now,
-        ));
+      if (_alertsEnabled &&
+          before == MyBidStatus.winning &&
+          now == MyBidStatus.outbid) {
+        _alerts.add(
+          MyBidEntry(
+            item: item,
+            myTopBid: _topBidOn(id),
+            myBidCount: _bidCountOn(id),
+            status: now,
+          ),
+        );
       }
       _lastStatus[id] = now;
     }
@@ -163,7 +171,10 @@ class MyBidsState extends ChangeNotifier {
 
   MyBidStatus _statusOf(Item item) {
     final mine = item.highestBidderId == _uid;
-    if (item.isClosed) return mine ? MyBidStatus.won : MyBidStatus.lost;
+    // Closed and the reserve (if any) was not reached: nobody wins.
+    if (item.isClosed) {
+      return mine && item.isSold ? MyBidStatus.won : MyBidStatus.lost;
+    }
     return mine ? MyBidStatus.winning : MyBidStatus.outbid;
   }
 
@@ -181,7 +192,8 @@ class MyBidsState extends ChangeNotifier {
       _error == null &&
       (!_bidsReady ||
           _myBids.any(
-              (b) => b.itemId.isNotEmpty && !_itemsReady.contains(b.itemId)));
+            (b) => b.itemId.isNotEmpty && !_itemsReady.contains(b.itemId),
+          ));
   String? get error => _error;
 
   List<MyBidEntry> get entries {
@@ -190,19 +202,22 @@ class MyBidsState extends ChangeNotifier {
     for (final id in ids) {
       final item = _itemById[id];
       if (item == null) continue;
-      out.add(MyBidEntry(
-        item: item,
-        myTopBid: _topBidOn(id),
-        myBidCount: _bidCountOn(id),
-        status: _statusOf(item),
-      ));
+      out.add(
+        MyBidEntry(
+          item: item,
+          myTopBid: _topBidOn(id),
+          myBidCount: _bidCountOn(id),
+          status: _statusOf(item),
+        ),
+      );
     }
     return out;
   }
 
   /// Live auctions, ending soonest first.
-  List<MyBidEntry> get active => entries.where((e) => e.isActive).toList()
-    ..sort((a, b) => a.item.endTime.compareTo(b.item.endTime));
+  List<MyBidEntry> get active =>
+      entries.where((e) => e.isActive).toList()
+        ..sort((a, b) => a.item.endTime.compareTo(b.item.endTime));
 
   List<MyBidEntry> get won => _closed(MyBidStatus.won);
   List<MyBidEntry> get lost => _closed(MyBidStatus.lost);
@@ -214,6 +229,20 @@ class MyBidsState extends ChangeNotifier {
   /// Live auctions where someone has topped the user (screen 4 + badge).
   List<MyBidEntry> get outbid =>
       active.where((e) => e.status == MyBidStatus.outbid).toList();
+
+  bool _alertsEnabled = true;
+
+  /// Whether the instant outbid pop-up is shown (My Bids has the switch).
+  bool get alertsEnabled => _alertsEnabled;
+
+  void setAlertsEnabled(bool v) {
+    _alertsEnabled = v;
+    if (!v) _alerts.clear();
+    notifyListeners();
+  }
+
+  /// Outbid on live auctions plus everything that ended without a win.
+  List<MyBidEntry> get outbidOrLost => [...outbid, ...lost];
 
   /// Next outbid alert waiting to be shown, if any.
   MyBidEntry? get pendingAlert => _alerts.isEmpty ? null : _alerts.first;

@@ -62,8 +62,10 @@ class _PhotoFieldState extends State<PhotoField> {
     });
     widget.onBusyChanged?.call(true);
     try {
-      final url = await _cloudinary.upload(file,
-          onProgress: (p) => mounted ? setState(() => _progress = p) : null);
+      final url = await _cloudinary.upload(
+        file,
+        onProgress: (p) => mounted ? setState(() => _progress = p) : null,
+      );
       if (!mounted) return;
       setState(() => _url = url);
       widget.onChanged(url);
@@ -92,24 +94,27 @@ class _PhotoFieldState extends State<PhotoField> {
     showModalBottomSheet<void>(
       context: context,
       builder: (ctx) => SafeArea(
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          ListTile(
-            leading: const Icon(Icons.photo_library_outlined),
-            title: const Text('Choose from gallery'),
-            onTap: () {
-              Navigator.pop(ctx);
-              _pick(ImageSource.gallery);
-            },
-          ),
-          ListTile(
-            leading: const Icon(Icons.photo_camera_outlined),
-            title: const Text('Take a photo'),
-            onTap: () {
-              Navigator.pop(ctx);
-              _pick(ImageSource.camera);
-            },
-          ),
-        ]),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.photo_library_outlined),
+              title: const Text('Choose from gallery'),
+              onTap: () {
+                Navigator.pop(ctx);
+                _pick(ImageSource.gallery);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.photo_camera_outlined),
+              title: const Text('Take a photo'),
+              onTap: () {
+                Navigator.pop(ctx);
+                _pick(ImageSource.camera);
+              },
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -119,21 +124,35 @@ class _PhotoFieldState extends State<PhotoField> {
       return FutureBuilder(
         future: _local!.readAsBytes(),
         builder: (_, snap) => snap.hasData
-            ? Image.memory(snap.data!, fit: BoxFit.cover, width: double.infinity)
+            ? Image.memory(
+                snap.data!,
+                fit: BoxFit.cover,
+                width: double.infinity,
+              )
             : const SizedBox.shrink(),
       );
     }
     if (_url != null) {
-      return Image.network(_url!,
-          fit: BoxFit.cover,
-          width: double.infinity,
-          errorBuilder: (_, _, _) => const Center(
-              child: Icon(Icons.broken_image_outlined,
-                  size: 40, color: AppColors.tertiary)));
+      return Image.network(
+        _url!,
+        fit: BoxFit.cover,
+        width: double.infinity,
+        errorBuilder: (_, _, _) => const Center(
+          child: Icon(
+            Icons.broken_image_outlined,
+            size: 40,
+            color: AppColors.tertiary,
+          ),
+        ),
+      );
     }
     return const Center(
-        child: Icon(Icons.add_a_photo_outlined,
-            size: 40, color: AppColors.tertiary));
+      child: Icon(
+        Icons.add_a_photo_outlined,
+        size: 40,
+        color: AppColors.tertiary,
+      ),
+    );
   }
 
   @override
@@ -171,8 +190,9 @@ class _PhotoFieldState extends State<PhotoField> {
                             _progress >= 1
                                 ? 'Finishing up…'
                                 : 'Uploading ${(_progress * 100).round()}%',
-                            style: text.labelLarge
-                                ?.copyWith(color: Colors.white),
+                            style: text.labelLarge?.copyWith(
+                              color: Colors.white,
+                            ),
                           ),
                         ],
                       ),
@@ -183,24 +203,30 @@ class _PhotoFieldState extends State<PhotoField> {
           ),
         ),
         const SizedBox(height: 8),
-        Row(children: [
-          TextButton.icon(
-            onPressed: _uploading ? null : _chooseSource,
-            icon: const Icon(Icons.image_outlined, size: 18),
-            label: Text(hasPhoto ? 'Change photo' : 'Add photo'),
-          ),
-          if (hasPhoto)
-            TextButton(
-              onPressed: _uploading ? null : _remove,
-              child: const Text('Remove'),
+        Row(
+          children: [
+            TextButton.icon(
+              onPressed: _uploading ? null : _chooseSource,
+              icon: const Icon(Icons.image_outlined, size: 18),
+              label: Text(hasPhoto ? 'Change photo' : 'Add photo'),
             ),
-        ]),
+            if (hasPhoto)
+              TextButton(
+                onPressed: _uploading ? null : _remove,
+                child: const Text('Remove'),
+              ),
+          ],
+        ),
         if (_error != null)
           Padding(
             padding: const EdgeInsets.only(left: 8),
-            child: Text(_error!,
-                style: TextStyle(
-                    color: Theme.of(context).colorScheme.error, fontSize: 12)),
+            child: Text(
+              _error!,
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.error,
+                fontSize: 12,
+              ),
+            ),
           ),
       ],
     );

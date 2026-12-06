@@ -36,9 +36,9 @@ class Bid {
 
   /// createdAt is stamped by the server so clocks on phones can't lie.
   Map<String, dynamic> toCreateMap() => {
-        'bidderId': bidderId,
-        'bidderName': bidderName,
-        'amount': amount,
-        'createdAt': FieldValue.serverTimestamp(),
-      };
+    'bidderId': bidderId,
+    'bidderName': bidderName,
+    'amount': amount,
+    'createdAt': FieldValue.serverTimestamp(),
+  };
 }

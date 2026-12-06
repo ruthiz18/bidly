@@ -53,19 +53,34 @@ class AppTheme {
 
       textTheme: const TextTheme(
         headlineLarge: TextStyle(
-            fontSize: 32, fontWeight: FontWeight.w800, color: AppColors.text),
+          fontSize: 32,
+          fontWeight: FontWeight.w800,
+          color: AppColors.text,
+        ),
         headlineMedium: TextStyle(
-            fontSize: 26, fontWeight: FontWeight.w800, color: AppColors.text),
+          fontSize: 26,
+          fontWeight: FontWeight.w800,
+          color: AppColors.text,
+        ),
         titleLarge: TextStyle(
-            fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.text),
+          fontSize: 20,
+          fontWeight: FontWeight.w700,
+          color: AppColors.text,
+        ),
         titleMedium: TextStyle(
-            fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.text),
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+          color: AppColors.text,
+        ),
         bodyLarge: TextStyle(fontSize: 16, color: AppColors.text),
         bodyMedium: TextStyle(fontSize: 14, color: AppColors.textMuted),
         bodySmall: TextStyle(fontSize: 12, color: AppColors.textMuted),
         labelLarge: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
         labelSmall: TextStyle(
-            fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 0.6),
+          fontSize: 11,
+          fontWeight: FontWeight.w700,
+          letterSpacing: 0.6,
+        ),
       ),
 
       appBarTheme: const AppBarTheme(
@@ -75,7 +90,10 @@ class AppTheme {
         scrolledUnderElevation: 0,
         centerTitle: false,
         titleTextStyle: TextStyle(
-            fontSize: 18, fontWeight: FontWeight.w600, color: AppColors.text),
+          fontSize: 18,
+          fontWeight: FontWeight.w600,
+          color: AppColors.text,
+        ),
       ),
 
       elevatedButtonTheme: ElevatedButtonThemeData(
@@ -85,8 +103,7 @@ class AppTheme {
           minimumSize: const Size.fromHeight(54),
           shape: pillShape,
           elevation: 2,
-          textStyle:
-              const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+          textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
@@ -95,8 +112,7 @@ class AppTheme {
           foregroundColor: Colors.white,
           minimumSize: const Size.fromHeight(54),
           shape: pillShape,
-          textStyle:
-              const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+          textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -106,23 +122,23 @@ class AppTheme {
           minimumSize: const Size.fromHeight(54),
           shape: pillShape,
           side: BorderSide.none,
-          textStyle:
-              const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+          textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: AppColors.secondary,
-          textStyle:
-              const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+          textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
         ),
       ),
 
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: AppColors.field,
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 18,
+          vertical: 18,
+        ),
         hintStyle: const TextStyle(color: AppColors.tertiary),
         prefixIconColor: AppColors.tertiary,
         suffixIconColor: AppColors.tertiary,
@@ -161,8 +177,7 @@ class AppTheme {
         backgroundColor: AppColors.surface,
         selectedColor: AppColors.primary,
         labelStyle: const TextStyle(fontSize: 13, color: AppColors.text),
-        secondaryLabelStyle:
-            const TextStyle(fontSize: 13, color: Colors.white),
+        secondaryLabelStyle: const TextStyle(fontSize: 13, color: Colors.white),
         side: BorderSide.none,
         shape: const StadiumBorder(),
       ),
@@ -176,10 +191,11 @@ class AppTheme {
 
       switchTheme: SwitchThemeData(
         thumbColor: const WidgetStatePropertyAll(Colors.white),
-        trackColor: WidgetStateProperty.resolveWith((s) =>
-            s.contains(WidgetState.selected)
-                ? AppColors.primary
-                : AppColors.tertiary.withValues(alpha: 0.4)),
+        trackColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected)
+              ? AppColors.primary
+              : AppColors.tertiary.withValues(alpha: 0.4),
+        ),
       ),
 
       dividerTheme: DividerThemeData(

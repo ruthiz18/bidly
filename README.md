@@ -36,9 +36,9 @@ Payments are a demo: no payment provider is connected and no money is charged.
 
 ## Screenshots
 
-<img src="screenshots/framed/login.png" width="250" alt="Log in"> <img src="screenshots/framed/home.png" width="250" alt="Home"> <img src="screenshots/framed/item.png" width="250" alt="Auction details">
+<img src="screenshots/login.png" width="250" alt="Log in"> <img src="screenshots/home.png" width="250" alt="Home"> <img src="screenshots/item.png" width="250" alt="Auction details">
 
-<img src="screenshots/framed/my-bids.png" width="250" alt="My Bids"> <img src="screenshots/framed/sell.png" width="250" alt="List an item"> <img src="screenshots/framed/profile.png" width="250" alt="Profile">
+<img src="screenshots/my-bids.png" width="250" alt="My Bids"> <img src="screenshots/sell.png" width="250" alt="List an item"> <img src="screenshots/profile.png" width="250" alt="Profile">
 
 ## How it is built
 

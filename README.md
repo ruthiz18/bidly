@@ -1,14 +1,14 @@
-![Bidly, the smart auction app in Rwanda: place bids, list items and bid with confidence](poster.png)
+![1.00](poster.png)
 
 # Bidly
 
 Bidly is a live auction app where people bid on collectibles and electronics, and sellers auction their own items in Rwandan francs.
 
-![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white)
-![Dart](https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase-DD2C00?logo=firebase&logoColor=white)
+![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter\&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-0175C2?logo=dart\&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-DD2C00?logo=firebase\&logoColor=white)
 ![Provider](https://img.shields.io/badge/State-Provider-5C6BC0)
-![Cloudinary](https://img.shields.io/badge/Images-Cloudinary-3448C5?logo=cloudinary&logoColor=white)
+![Cloudinary](https://img.shields.io/badge/Images-Cloudinary-3448C5?logo=cloudinary\&logoColor=white)
 
 ## Demo
 
@@ -20,17 +20,27 @@ Bidly is a live auction app where people bid on collectibles and electronics, an
 
 ## Features
 
-- Sign up and log in with email, with email verification and password reset
-- Browse and search live auctions with countdown timers
-- Place bids and see the highest bid update live
-- Set a maximum and let auto-bid raise your offer for you
-- Buy an item instantly with Buy Now
-- Get alerted when someone outbids you
-- Save items to a watchlist
-- List an item with photos, a starting price, a reserve price and a Buy Now price
-- Track your bids, your sales and your earnings
-- Follow an order from payment to delivery, and chat with the other person
-- Edit your profile and profile picture
+* Sign up and log in with email, with email verification and password reset
+
+* Browse and search live auctions with countdown timers
+
+* Place bids and see the highest bid update live
+
+* Set a maximum and let auto-bid raise your offer for you
+
+* Buy an item instantly with Buy Now
+
+* Get alerted when someone outbids you
+
+* Save items to a watchlist
+
+* List an item with photos, a starting price, a reserve price and a Buy Now price
+
+* Track your bids, your sales and your earnings
+
+* Follow an order from payment to delivery, and chat with the other person
+
+* Edit your profile and profile picture
 
 Payments are a demo: no payment provider is connected and no money is charged.
 
@@ -42,16 +52,16 @@ Payments are a demo: no payment provider is connected and no money is charged.
 
 ## How it is built
 
-| Part | What is used |
-|---|---|
-| App | Flutter and Dart |
-| Accounts | Firebase Authentication |
-| Database | Cloud Firestore, protected by security rules |
-| Server logic | Cloud Functions (TypeScript): auto-bid, closing auctions, orders, notifications |
-| Notifications | Firebase Cloud Messaging |
-| Photos | Cloudinary |
-| State management | Provider |
-| Charts | fl_chart |
+| Part             | What is used                                                                    |
+| ---------------- | ------------------------------------------------------------------------------- |
+| App              | Flutter and Dart                                                                |
+| Accounts         | Firebase Authentication                                                         |
+| Database         | Cloud Firestore, protected by security rules                                    |
+| Server logic     | Cloud Functions (TypeScript): auto-bid, closing auctions, orders, notifications |
+| Notifications    | Firebase Cloud Messaging                                                        |
+| Photos           | Cloudinary                                                                      |
+| State management | Provider                                                                        |
+| Charts           | fl\_chart                                                                       |
 
 ### Layers
 
@@ -77,9 +87,11 @@ test/              Unit tests
 
 ### What you need
 
-- [Flutter](https://docs.flutter.dev/get-started/install) with Dart 3.13.7 or newer
-- An Android phone or emulator
-- A [Firebase](https://console.firebase.google.com) project
+* [Flutter](https://docs.flutter.dev/get-started/install) with Dart 3.13.7 or newer
+
+* An Android phone or emulator
+
+* A [Firebase](https://console.firebase.google.com) project
 
 ### 1. Clone the project
 
@@ -126,5 +138,4 @@ flutter run
 
 ## Author
 
-**YOUR FULL NAME**
-Student ID: YOUR_STUDENT_ID
+**Name: Ruth Izukondi Student\_id: 26880**

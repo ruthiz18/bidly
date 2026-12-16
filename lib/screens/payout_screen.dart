@@ -15,6 +15,7 @@ import '../widgets/loading_view.dart';
 import '../widgets/lot_card.dart' show BrandAvatar;
 import 'order_screen.dart';
 import 'payment_screen.dart' show WithdrawScreen;
+import '../theme/app_theme.dart';
 
 /// Payout breakdown for one sold item: the hammer price, the fees taken and
 /// what the seller keeps. The numbers are worked out from the final bid;
@@ -256,7 +257,7 @@ class _PayoutScreenState extends State<PayoutScreen> {
                 const SizedBox(height: 6),
                 Text(item.title,
                     style: const TextStyle(
-                        fontSize: 22,
+                        fontSize: AppText.itemTitle,
                         height: 1.2,
                         fontWeight: FontWeight.w500,
                         color: AuthColors.ink)),
@@ -358,7 +359,7 @@ class _PayoutScreenState extends State<PayoutScreen> {
                   children: [
                     Text('Financial Ledger',
                         style: TextStyle(
-                            fontSize: 22,
+                            fontSize: AppText.section,
                             fontWeight: FontWeight.w500,
                             color: AuthColors.ink)),
                     Text('Itemized transaction & fee breakdown',

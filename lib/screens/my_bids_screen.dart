@@ -14,6 +14,7 @@ import '../widgets/loading_view.dart';
 import '../widgets/user_avatar.dart';
 import 'item_detail_screen.dart';
 import 'notifications_screen.dart';
+import '../theme/app_theme.dart';
 
 /// The bidder's history: Active / Won / Outbid-Lost, with a live summary.
 class MyBidsScreen extends StatefulWidget {
@@ -128,7 +129,7 @@ class _Header extends StatelessWidget {
               children: [
                 Text('My Bids',
                     style: TextStyle(
-                        fontSize: 24,
+                        fontSize: AppText.pageTitle,
                         height: 1.1,
                         fontWeight: FontWeight.w500,
                         color: AuthColors.ink)),
@@ -253,7 +254,7 @@ class _Summary extends StatelessWidget {
                       child: Text(
                         '$total Active ${total == 1 ? 'Bid' : 'Bids'}',
                         style: const TextStyle(
-                            fontSize: 20,
+                            fontSize: AppText.section,
                             fontWeight: FontWeight.w500,
                             color: AuthColors.ink),
                       ),
@@ -436,7 +437,7 @@ class MyBidCard extends StatelessWidget {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                              fontSize: 21,
+                              fontSize: AppText.itemTitle,
                               height: 1.2,
                               fontWeight: FontWeight.w500,
                               color: AuthColors.ink)),

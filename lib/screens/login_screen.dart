@@ -5,6 +5,7 @@ import '../state/auth_state.dart';
 import '../widgets/auth_widgets.dart';
 import '../widgets/with_text_controller.dart';
 import 'signup_screen.dart';
+import '../theme/app_theme.dart';
 
 final _emailRe = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 
@@ -107,7 +108,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   'Welcome Back!',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 38,
+                    fontSize: AppText.hero,
                     fontWeight: FontWeight.w800,
                     letterSpacing: -1,
                     color: AuthColors.ink,

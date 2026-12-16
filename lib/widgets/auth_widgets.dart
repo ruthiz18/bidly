@@ -1,4 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../state/auth_state.dart';
+import 'user_avatar.dart';
+import '../theme/app_theme.dart';
 
 /// Colours and building blocks shared by the Welcome, Sign Up and Log In
 /// screens, matching the onboarding designs.
@@ -88,25 +93,29 @@ class AuthAppBar extends StatelessWidget implements PreferredSizeWidget {
                 Text(
                   title,
                   style: const TextStyle(
-                    fontSize: 22,
+                    fontSize: AppText.pageTitle,
                     fontWeight: FontWeight.w500,
                     color: AuthColors.ink,
                   ),
                 ),
                 const Spacer(),
-                Container(
-                  width: 36,
-                  height: 36,
-                  decoration: const BoxDecoration(
-                    color: AuthColors.navy,
-                    shape: BoxShape.circle,
+                // Signed out (log in, sign up) there is no profile to open.
+                if (context.select<AuthState, bool>((a) => a.isSignedIn))
+                  const UserAvatar()
+                else
+                  Container(
+                    width: 36,
+                    height: 36,
+                    decoration: const BoxDecoration(
+                      color: AuthColors.navy,
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(
+                      Icons.person_outline,
+                      color: Colors.white,
+                      size: 18,
+                    ),
                   ),
-                  child: const Icon(
-                    Icons.person_outline,
-                    color: Colors.white,
-                    size: 18,
-                  ),
-                ),
               ],
             ),
           ),

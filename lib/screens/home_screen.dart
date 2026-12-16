@@ -11,6 +11,7 @@ import '../widgets/lot_card.dart';
 import 'item_detail_screen.dart';
 import 'outbid_alert_host.dart' show openOutbidAlert;
 import 'search_screen.dart';
+import '../theme/app_theme.dart';
 
 /// Live auctions. Four states: loading, error, empty, data.
 class HomeScreen extends StatelessWidget {
@@ -223,7 +224,7 @@ class _Hero extends StatelessWidget {
                   child: Text(
                     'Curated Collectibles\n& Electronics',
                     style: TextStyle(
-                      fontSize: 27,
+                      fontSize: AppText.hero,
                       height: 1.15,
                       fontWeight: FontWeight.w700,
                       letterSpacing: -0.5,

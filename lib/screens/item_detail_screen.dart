@@ -20,6 +20,7 @@ import '../widgets/lot_card.dart' show BrandAvatar;
 import '../widgets/with_text_controller.dart';
 import 'auction_ended_panel.dart';
 import 'bid_section.dart';
+import '../theme/app_theme.dart';
 
 /// Auction details: photo, seller, description, live bid state, live
 /// activity, and the sticky bid bar.
@@ -262,7 +263,7 @@ class _BodyState extends State<_Body> {
             Text(
               item.title,
               style: const TextStyle(
-                fontSize: 29,
+                fontSize: AppText.hero,
                 height: 1.15,
                 fontWeight: FontWeight.w600,
                 letterSpacing: -0.8,
@@ -496,7 +497,7 @@ class _DescriptionCard extends StatelessWidget {
         children: [
           const Text("Seller's Description",
               style: TextStyle(
-                  fontSize: 21,
+                  fontSize: AppText.section,
                   fontWeight: FontWeight.w600,
                   color: AuthColors.ink)),
           const SizedBox(height: 12),

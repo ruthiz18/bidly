@@ -8,6 +8,7 @@ import 'auth_widgets.dart' show AuthColors;
 import 'countdown_text.dart';
 import 'item_card.dart' show ItemCard;
 import 'user_avatar.dart';
+import '../theme/app_theme.dart';
 
 String formatRwf(int amount) => ItemCard.formatRwf(amount);
 
@@ -275,7 +276,7 @@ class LotCard extends StatelessWidget {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      fontSize: 20,
+                      fontSize: AppText.itemTitle,
                       height: 1.2,
                       fontWeight: FontWeight.w600,
                       color: AuthColors.ink,
@@ -438,9 +439,13 @@ class LotRow extends StatelessWidget {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(2),
-                      child: _Photo(item.imageUrl),
+                    // Positioned, so the photo's "fill all the height" size
+                    // is left out when IntrinsicHeight measures the row.
+                    Positioned.fill(
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(2),
+                        child: _Photo(item.imageUrl),
+                      ),
                     ),
                     Positioned(
                       left: 6,

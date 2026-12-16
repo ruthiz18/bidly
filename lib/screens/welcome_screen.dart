@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../widgets/auth_widgets.dart';
 import 'login_screen.dart';
 import 'signup_screen.dart';
+import '../theme/app_theme.dart';
 
 const _navy = Color(0xFF1E3A8A);
 const _ink = Color(0xFF0F1B2F);
@@ -57,7 +58,7 @@ class WelcomeScreen extends StatelessWidget {
                           'Bid, Win & Collect with Confidence',
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            fontSize: 26,
+                            fontSize: AppText.hero,
                             fontWeight: FontWeight.w800,
                             letterSpacing: -0.5,
                             height: 1.25,

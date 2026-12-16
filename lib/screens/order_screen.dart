@@ -18,6 +18,7 @@ import '../widgets/loading_view.dart';
 import '../widgets/with_text_controller.dart';
 import 'order_chat_screen.dart';
 import 'payment_screen.dart';
+import '../theme/app_theme.dart';
 
 /// One sale after the auction: pay, dispatch, confirm receipt, chat, report a
 /// problem, see the receipt. The buttons shown depend on who is looking.
@@ -534,7 +535,7 @@ class _OrderScreenState extends State<OrderScreen> {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                        fontSize: 19,
+                        fontSize: AppText.itemTitle,
                         fontWeight: FontWeight.w500,
                         color: AuthColors.ink)),
                 const SizedBox(height: 2),

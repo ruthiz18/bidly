@@ -29,6 +29,17 @@ class AppRadii {
   static const double pill = 999; // buttons are fully rounded in the design
 }
 
+/// One size per kind of heading, so the same kind looks the same on every
+/// screen.
+class AppText {
+  AppText._();
+
+  static const double hero = 28; // big headline on welcome/result screens
+  static const double pageTitle = 21; // title in the top bar
+  static const double section = 20; // heading of a block within a page
+  static const double itemTitle = 18; // item or row name on a card
+}
+
 class AppTheme {
   AppTheme._();
 
@@ -90,8 +101,8 @@ class AppTheme {
         scrolledUnderElevation: 0,
         centerTitle: false,
         titleTextStyle: TextStyle(
-          fontSize: 18,
-          fontWeight: FontWeight.w600,
+          fontSize: AppText.pageTitle,
+          fontWeight: FontWeight.w500,
           color: AppColors.text,
         ),
       ),

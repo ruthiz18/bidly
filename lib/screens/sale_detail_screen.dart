@@ -15,6 +15,7 @@ import '../widgets/lot_card.dart' show BrandAvatar;
 import 'edit_listing_screen.dart';
 import 'order_screen.dart';
 import 'payout_screen.dart';
+import '../theme/app_theme.dart';
 
 /// A seller's view of one listing: status, momentum, the live bid ledger
 /// and the seller controls.
@@ -173,7 +174,7 @@ class _Body extends StatelessWidget {
                 Expanded(
                   child: Text('Listing Momentum',
                       style: TextStyle(
-                          fontSize: 19,
+                          fontSize: AppText.section,
                           fontWeight: FontWeight.w500,
                           color: AuthColors.ink)),
                 ),
@@ -285,7 +286,7 @@ class _Body extends StatelessWidget {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                            fontSize: 24,
+                            fontSize: AppText.itemTitle,
                             height: 1.15,
                             fontWeight: FontWeight.w500,
                             color: AuthColors.ink)),
@@ -479,7 +480,7 @@ class _Body extends StatelessWidget {
                   children: [
                     Text('Live Bid Stream',
                         style: TextStyle(
-                            fontSize: 21,
+                            fontSize: AppText.section,
                             fontWeight: FontWeight.w500,
                             color: AuthColors.ink)),
                     Text('Updates as bids arrive',
@@ -559,7 +560,7 @@ class _Body extends StatelessWidget {
                   children: [
                     Text('Seller Controls',
                         style: TextStyle(
-                            fontSize: 21,
+                            fontSize: AppText.section,
                             fontWeight: FontWeight.w500,
                             color: AuthColors.ink)),
                     Text('Listing tools & bidder management',

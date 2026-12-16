@@ -10,6 +10,7 @@ import '../widgets/countdown_text.dart';
 import '../widgets/item_card.dart';
 import '../widgets/lot_card.dart' show BrandAvatar;
 import 'item_detail_screen.dart';
+import '../theme/app_theme.dart';
 
 /// First screen after a bid goes through: "You're in First Place!". It
 /// follows the auction live, so if someone outbids you while it is open the
@@ -116,7 +117,7 @@ class _BidConfirmedScreenState extends State<BidConfirmedScreen> {
         Text(leading ? "You're in First Place!" : "You've been outbid",
             textAlign: TextAlign.center,
             style: const TextStyle(
-                fontSize: 33,
+                fontSize: AppText.hero,
                 fontWeight: FontWeight.w600,
                 letterSpacing: -0.8,
                 color: AuthColors.ink)),
@@ -217,7 +218,7 @@ class _BidConfirmedScreenState extends State<BidConfirmedScreen> {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                        fontSize: 22,
+                        fontSize: AppText.itemTitle,
                         height: 1.15,
                         fontWeight: FontWeight.w500,
                         color: AuthColors.ink)),

@@ -7,6 +7,7 @@ import '../widgets/auth_widgets.dart'
     show AuthButton, AuthCard, AuthColors, AuthOutlineButton;
 import '../widgets/brand_ui.dart';
 import '../widgets/item_card.dart';
+import '../theme/app_theme.dart';
 
 /// The payment methods Bidly will offer. [id] is what the server receives.
 class _Method {
@@ -91,7 +92,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
               children: [
                 Text(o.itemTitle,
                     style: const TextStyle(
-                        fontSize: 19,
+                        fontSize: AppText.itemTitle,
                         fontWeight: FontWeight.w500,
                         color: AuthColors.ink)),
                 const SizedBox(height: 4),
@@ -116,7 +117,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
           const SizedBox(height: 18),
           const Text('Choose a payment method',
               style: TextStyle(
-                  fontSize: 19,
+                  fontSize: AppText.section,
                   fontWeight: FontWeight.w500,
                   color: AuthColors.ink)),
           const SizedBox(height: 10),

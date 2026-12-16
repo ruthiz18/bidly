@@ -20,6 +20,7 @@ import 'earnings_screen.dart';
 import 'list_item_screen.dart';
 import 'payout_screen.dart';
 import 'sale_detail_screen.dart';
+import '../theme/app_theme.dart';
 
 /// The seller's dashboard: overview numbers, then listings split into
 /// Active / Sold / Unsold by the computed getters on [Item].
@@ -85,7 +86,7 @@ class _MySalesScreenState extends State<MySalesScreen> {
                   const Expanded(
                     child: Text('My Sales · Bidly',
                         style: TextStyle(
-                            fontSize: 21,
+                            fontSize: AppText.pageTitle,
                             fontWeight: FontWeight.w500,
                             color: AuthColors.ink)),
                   ),
@@ -562,7 +563,7 @@ class _SectionTitle extends StatelessWidget {
         Expanded(
           child: Text(title,
               style: const TextStyle(
-                  fontSize: 23,
+                  fontSize: AppText.section,
                   fontWeight: FontWeight.w500,
                   color: AuthColors.ink)),
         ),
@@ -698,7 +699,7 @@ class _ActiveCard extends StatelessWidget {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                            fontSize: 21,
+                            fontSize: AppText.itemTitle,
                             height: 1.2,
                             fontWeight: FontWeight.w500,
                             color: AuthColors.ink)),
@@ -834,7 +835,7 @@ class _SoldCard extends StatelessWidget {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                            fontSize: 21,
+                            fontSize: AppText.itemTitle,
                             height: 1.2,
                             fontWeight: FontWeight.w500,
                             color: AuthColors.ink)),
@@ -946,7 +947,7 @@ class _UnsoldCard extends StatelessWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                          fontSize: 21,
+                          fontSize: AppText.itemTitle,
                           height: 1.2,
                           fontWeight: FontWeight.w500,
                           color: AuthColors.ink)),

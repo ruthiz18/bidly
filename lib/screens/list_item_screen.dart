@@ -8,6 +8,7 @@ import '../widgets/brand_ui.dart';
 import '../widgets/lot_card.dart' show BrandAvatar;
 import '../widgets/photo_grid.dart';
 import 'listing_preview_screen.dart';
+import '../theme/app_theme.dart';
 
 /// Listing step 1 of 3: item details and pricing.
 class ListItemScreen extends StatefulWidget {
@@ -336,7 +337,7 @@ class _ListItemScreenState extends State<ListItemScreen> {
             const Expanded(
               child: Text('Item Details & Pricing',
                   style: TextStyle(
-                      fontSize: 21,
+                      fontSize: AppText.section,
                       fontWeight: FontWeight.w500,
                       color: AuthColors.ink)),
             ),

@@ -4,6 +4,7 @@ import '../models/item.dart';
 import '../widgets/auth_widgets.dart' show AuthButton, AuthColors;
 import '../widgets/brand_ui.dart';
 import '../widgets/item_card.dart';
+import '../theme/app_theme.dart';
 
 /// Bottom sheet shown before a bid (or Buy Now) is sent. Pops `true` when
 /// the user confirms, `false` when they cancel or want to edit the amount.
@@ -181,7 +182,7 @@ class _ConfirmBidSheetState extends State<ConfirmBidSheet> {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                        fontSize: 20,
+                        fontSize: AppText.itemTitle,
                         height: 1.2,
                         fontWeight: FontWeight.w500,
                         color: AuthColors.ink)),

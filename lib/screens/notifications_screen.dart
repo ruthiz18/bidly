@@ -16,6 +16,7 @@ import '../widgets/loading_view.dart';
 import '../widgets/lot_card.dart' show BrandAvatar;
 import 'item_detail_screen.dart';
 import 'sale_detail_screen.dart';
+import '../theme/app_theme.dart';
 
 enum _Kind { outbid, won, ending, listing }
 
@@ -463,7 +464,7 @@ class _NoteCard extends StatelessWidget {
                       const SizedBox(height: 6),
                       Text(title,
                           style: const TextStyle(
-                              fontSize: 22,
+                              fontSize: AppText.itemTitle,
                               height: 1.2,
                               fontWeight: FontWeight.w500,
                               color: AuthColors.ink)),

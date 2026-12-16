@@ -10,6 +10,7 @@ import '../widgets/brand_ui.dart';
 import '../widgets/confetti_burst.dart';
 import '../widgets/item_card.dart';
 import 'order_screen.dart';
+import '../theme/app_theme.dart';
 
 /// Body of the "Auction Ended" page. Same data, different view per person:
 /// trophy, confetti and escrow details for the winner; a plain closed
@@ -155,7 +156,7 @@ class AuctionEndedPanel extends StatelessWidget {
           const Text('Auction Concluded!',
               textAlign: TextAlign.center,
               style: TextStyle(
-                  fontSize: 33,
+                  fontSize: AppText.hero,
                   fontWeight: FontWeight.w600,
                   letterSpacing: -0.8,
                   color: AuthColors.ink)),
@@ -247,7 +248,7 @@ class AuctionEndedPanel extends StatelessWidget {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                            fontSize: 21,
+                            fontSize: AppText.itemTitle,
                             height: 1.2,
                             fontWeight: FontWeight.w500,
                             color: AuthColors.ink)),
@@ -327,7 +328,7 @@ class AuctionEndedPanel extends StatelessWidget {
                       children: [
                         Text('Order Fulfillment & Tracking',
                             style: TextStyle(
-                                fontSize: 17,
+                                fontSize: AppText.section,
                                 fontWeight: FontWeight.w500,
                                 color: AuthColors.ink)),
                         SizedBox(height: 4),

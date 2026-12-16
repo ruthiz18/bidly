@@ -13,6 +13,7 @@ import '../widgets/with_text_controller.dart';
 import 'notifications_screen.dart';
 import 'wallet_screen.dart';
 import 'watchlist_screen.dart';
+import '../theme/app_theme.dart';
 
 /// Profile and preferences. Every number is computed, never stored: active
 /// bids and wins come from My Bids, "spent" is the sum of won auctions.
@@ -305,7 +306,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final auth = context.watch<AuthState>();
     final bids = context.watch<MyBidsState>();
     final user = auth.user;
-    if (auth.uid == null) return const SizedBox.shrink();
+    if (auth.uid == null) {
+      // Signed out while this page was opened on top of another one: go back
+      // to the first screen so the welcome page shows.
+      final navigator = Navigator.of(context);
+      if (navigator.canPop()) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) navigator.popUntil((route) => route.isFirst);
+        });
+      }
+      return const SizedBox.shrink();
+    }
 
     final name = (user?.name.isNotEmpty ?? false) ? user!.name : 'Bidly member';
     final ready = !bids.loading && bids.error == null;
@@ -762,12 +773,20 @@ class _TopBar extends StatelessWidget {
       ),
       child: Row(
         children: [
+          if (Navigator.of(context).canPop())
+            IconButton(
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(minWidth: 40),
+              icon: const Icon(Icons.arrow_back,
+                  color: AuthColors.ink, size: 26),
+              onPressed: () => Navigator.of(context).maybePop(),
+            ),
           const LogoBadge(size: 40),
           const SizedBox(width: 10),
           const Expanded(
             child: Text('Profile',
                 style: TextStyle(
-                    fontSize: 23,
+                    fontSize: AppText.pageTitle,
                     fontWeight: FontWeight.w500,
                     color: AuthColors.ink)),
           ),
@@ -780,7 +799,8 @@ class _TopBar extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 6),
-          const UserAvatar(size: 40, color: AuthColors.ink),
+          const UserAvatar(
+              size: 40, color: AuthColors.ink, opensProfile: false),
         ],
       ),
     );
@@ -797,7 +817,7 @@ class _Heading extends StatelessWidget {
         padding: const EdgeInsets.only(left: 6),
         child: Text(text,
             style: const TextStyle(
-                fontSize: 18,
+                fontSize: AppText.section,
                 fontWeight: FontWeight.w500,
                 color: AuthColors.ink)),
       );
@@ -880,7 +900,7 @@ class _PrefRow extends StatelessWidget {
               children: [
                 Text(title,
                     style: const TextStyle(
-                        fontSize: 19,
+                        fontSize: AppText.itemTitle,
                         fontWeight: FontWeight.w500,
                         color: AuthColors.ink)),
                 Text(sub,
@@ -936,7 +956,7 @@ class _LinkRow extends StatelessWidget {
                 children: [
                   Text(title,
                       style: const TextStyle(
-                          fontSize: 19,
+                          fontSize: AppText.itemTitle,
                           height: 1.2,
                           fontWeight: FontWeight.w500,
                           color: AuthColors.ink)),

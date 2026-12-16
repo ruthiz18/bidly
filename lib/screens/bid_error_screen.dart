@@ -11,6 +11,7 @@ import '../widgets/brand_ui.dart';
 import '../widgets/countdown_text.dart';
 import '../widgets/item_card.dart';
 import '../widgets/lot_card.dart' show BrandAvatar;
+import '../theme/app_theme.dart';
 
 /// The bid was refused (usually because someone else won the race). Shows
 /// the live highest bid and lets the user counter. Pops with the amount the
@@ -195,7 +196,7 @@ class _BidErrorScreenState extends State<BidErrorScreen> {
                     const SizedBox(height: 6),
                     Text(_title,
                         style: const TextStyle(
-                            fontSize: 27,
+                            fontSize: AppText.hero,
                             height: 1.2,
                             fontWeight: FontWeight.w500,
                             color: AuthColors.ink)),
@@ -447,7 +448,7 @@ class _BidErrorScreenState extends State<BidErrorScreen> {
                 const SizedBox(height: 8),
                 Text('Outbid on ${item.title}',
                     style: const TextStyle(
-                        fontSize: 21,
+                        fontSize: AppText.itemTitle,
                         height: 1.2,
                         fontWeight: FontWeight.w500,
                         color: AuthColors.ink)),
@@ -582,7 +583,7 @@ class _BidErrorScreenState extends State<BidErrorScreen> {
                   children: [
                     const Text('Auto-counter protection',
                         style: TextStyle(
-                            fontSize: 21,
+                            fontSize: AppText.section,
                             fontWeight: FontWeight.w500,
                             color: AuthColors.ink)),
                     Text(

@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../state/auth_state.dart';
 import '../widgets/auth_widgets.dart';
+import '../theme/app_theme.dart';
 
 final _emailRe = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 
@@ -119,7 +120,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 const Text(
                   'Join Bidly',
                   style: TextStyle(
-                    fontSize: 36,
+                    fontSize: AppText.hero,
                     fontWeight: FontWeight.w700,
                     letterSpacing: -1,
                     color: AuthColors.ink,

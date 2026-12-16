@@ -10,6 +10,7 @@ import '../widgets/confetti_burst.dart';
 import '../widgets/item_card.dart';
 import '../widgets/lot_card.dart' show BrandAvatar;
 import 'sale_detail_screen.dart';
+import '../theme/app_theme.dart';
 
 /// Listing step 3 of 3: shown after a listing is published.
 class ListingSuccessScreen extends StatelessWidget {
@@ -98,7 +99,7 @@ class ListingSuccessScreen extends StatelessWidget {
               const Text('Your Lot is Live on Bidly!',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                      fontSize: 31,
+                      fontSize: AppText.hero,
                       height: 1.15,
                       fontWeight: FontWeight.w600,
                       letterSpacing: -0.8,
@@ -188,7 +189,7 @@ class ListingSuccessScreen extends StatelessWidget {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                              fontSize: 19,
+                              fontSize: AppText.itemTitle,
                               height: 1.2,
                               fontWeight: FontWeight.w500,
                               color: AuthColors.ink)),
@@ -310,7 +311,7 @@ class ListingSuccessScreen extends StatelessWidget {
                   children: [
                     Text('Boost Your Bids',
                         style: TextStyle(
-                            fontSize: 20,
+                            fontSize: AppText.section,
                             fontWeight: FontWeight.w500,
                             color: AuthColors.ink)),
                     Text(

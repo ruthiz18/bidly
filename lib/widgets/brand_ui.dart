@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'auth_widgets.dart' show AuthColors;
+import '../theme/app_theme.dart';
 
 /// Small helpers shared by the auction detail, bid and alert screens.
 
@@ -108,7 +109,7 @@ class BrandAppBar extends StatelessWidget implements PreferredSizeWidget {
                     textAlign: centered ? TextAlign.center : TextAlign.start,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                        fontSize: 21,
+                        fontSize: AppText.pageTitle,
                         fontWeight: FontWeight.w500,
                         color: AuthColors.ink),
                   ),

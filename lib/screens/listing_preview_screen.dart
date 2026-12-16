@@ -10,6 +10,7 @@ import '../widgets/brand_ui.dart';
 import '../widgets/item_card.dart';
 import '../widgets/lot_card.dart' show BrandAvatar;
 import 'listing_success_screen.dart';
+import '../theme/app_theme.dart';
 
 /// Listing step 2 of 3: shows the listing as buyers will see it, with the
 /// terms, and publishes it.
@@ -149,7 +150,7 @@ class _ListingPreviewScreenState extends State<ListingPreviewScreen> {
                 const SizedBox(height: 20),
                 const Text('Listing Specifications',
                     style: TextStyle(
-                        fontSize: 22,
+                        fontSize: AppText.section,
                         fontWeight: FontWeight.w500,
                         color: AuthColors.ink)),
                 const SizedBox(height: 10),
@@ -275,7 +276,7 @@ class _ListingPreviewScreenState extends State<ListingPreviewScreen> {
               children: [
                 Text(d.title,
                     style: const TextStyle(
-                        fontSize: 24,
+                        fontSize: AppText.itemTitle,
                         height: 1.2,
                         fontWeight: FontWeight.w500,
                         color: AuthColors.ink)),

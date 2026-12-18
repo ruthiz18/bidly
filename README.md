@@ -12,7 +12,7 @@ Bidly is a live auction app where people bid on collectibles and electronics, an
 
 ## Demo
 
-[![Watch the demo](https://img.youtube.com/vi/3OjOdtESVHw/maxresdefault.jpg)](https://www.youtube.com/watch?v=3OjOdtESVHw)
+[![Watch the demo](https://img.youtube.com/vi/sCP52Smtci4/maxresdefault.jpg)](https://www.youtube.com/watch?v=sCP52Smtci4)
 
 ## Download
 
